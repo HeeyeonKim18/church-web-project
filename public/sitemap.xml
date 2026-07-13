@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://gnadengemeinde.de/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gnadengemeinde.de/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gnadengemeinde.de/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://gnadengemeinde.de/about</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gnadengemeinde.de/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gnadengemeinde.de/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://gnadengemeinde.de/worship</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gnadengemeinde.de/worship"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gnadengemeinde.de/worship"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://gnadengemeinde.de/bulletins</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gnadengemeinde.de/bulletins"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gnadengemeinde.de/bulletins"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://gnadengemeinde.de/gallery</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gnadengemeinde.de/gallery"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gnadengemeinde.de/gallery"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://gnadengemeinde.de/notices</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gnadengemeinde.de/notices"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gnadengemeinde.de/notices"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://gnadengemeinde.de/offering</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gnadengemeinde.de/offering"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gnadengemeinde.de/offering"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+</urlset>
