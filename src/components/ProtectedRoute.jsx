@@ -1,8 +1,8 @@
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 
-export default function ProtectedRoute({ children }) {
-  const { currentUser, loading } = useAuth()
+export default function ProtectedRoute({ children, requireSuperAdmin = false }) {
+  const { currentUser, isSuperAdmin, loading } = useAuth()
 
   if (loading) {
     return (
@@ -12,9 +12,8 @@ export default function ProtectedRoute({ children }) {
     )
   }
 
-  if (!currentUser) {
-    return <Navigate to="/login" replace />
-  }
+  if (!currentUser) return <Navigate to="/login" replace />
+  if (requireSuperAdmin && !isSuperAdmin) return <Navigate to="/admin" replace />
 
   return children
 }

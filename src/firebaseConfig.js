@@ -13,7 +13,11 @@ const firebaseConfig = {
 }
 
 const app = initializeApp(firebaseConfig)
+// Secondary app instance: used to create sub-admin accounts without
+// signing out the currently logged-in Super Admin.
+const secondaryApp = initializeApp(firebaseConfig, 'secondary')
 
 export const auth = getAuth(app)
+export const secondaryAuth = getAuth(secondaryApp)
 export const db = getFirestore(app)
 export const storage = getStorage(app)

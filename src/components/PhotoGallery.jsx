@@ -1,15 +1,17 @@
-import { useState, useEffect, useCallback } from 'react'
-import { collection, query, orderBy, limit, getDocs } from 'firebase/firestore'
-import { db } from '../firebaseConfig'
-import { useLanguage } from '../i18n/LanguageContext'
-import SEO from './SEO'
+import { useState, useEffect, useCallback } from "react";
+import { collection, query, orderBy, limit, getDocs } from "firebase/firestore";
+import { db } from "../firebaseConfig";
+import { useLanguage } from "../i18n/LanguageContext";
+import SEO from "./SEO";
 
 function formatDate(ts, lang) {
-  if (!ts) return ''
-  const d = ts.toDate ? ts.toDate() : new Date(ts)
-  return d.toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'de-DE', {
-    year: 'numeric', month: 'short', day: 'numeric',
-  })
+  if (!ts) return "";
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleDateString(lang === "ko" ? "ko-KR" : "de-DE", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
 }
 
 function SkeletonCard() {
@@ -21,31 +23,31 @@ function SkeletonCard() {
         <div className="h-3 w-1/2 rounded bg-gray-200" />
       </div>
     </div>
-  )
+  );
 }
 
 function Lightbox({ photos, index, onClose, onPrev, onNext, lang }) {
-  const photo = photos[index]
-  const hasPrev = index > 0
-  const hasNext = index < photos.length - 1
+  const photo = photos[index];
+  const hasPrev = index > 0;
+  const hasNext = index < photos.length - 1;
 
   const handleKey = useCallback(
     (e) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowLeft' && hasPrev) onPrev()
-      if (e.key === 'ArrowRight' && hasNext) onNext()
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft" && hasPrev) onPrev();
+      if (e.key === "ArrowRight" && hasNext) onNext();
     },
     [onClose, onPrev, onNext, hasPrev, hasNext],
-  )
+  );
 
   useEffect(() => {
-    document.addEventListener('keydown', handleKey)
-    document.body.style.overflow = 'hidden'
+    document.addEventListener("keydown", handleKey);
+    document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener('keydown', handleKey)
-      document.body.style.overflow = ''
-    }
-  }, [handleKey])
+      document.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = "";
+    };
+  }, [handleKey]);
 
   return (
     <div
@@ -54,7 +56,10 @@ function Lightbox({ photos, index, onClose, onPrev, onNext, lang }) {
     >
       {hasPrev && (
         <button
-          onClick={(e) => { e.stopPropagation(); onPrev() }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onPrev();
+          }}
           className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-white/25 sm:left-5"
           aria-label="Previous"
         >
@@ -66,9 +71,15 @@ function Lightbox({ photos, index, onClose, onPrev, onNext, lang }) {
         className="relative max-h-[90dvh] max-w-4xl overflow-hidden rounded-2xl shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <img src={photo.downloadURL} alt={photo.title} className="max-h-[80dvh] w-full object-contain" />
+        <img
+          src={photo.downloadURL}
+          alt={photo.title}
+          className="max-h-[80dvh] w-full object-contain"
+        />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 py-4">
-          <p className="text-sm font-semibold text-white">{photo.albumTitle || photo.title}</p>
+          <p className="text-sm font-semibold text-white">
+            {photo.albumTitle || photo.title}
+          </p>
           <p className="mt-0.5 text-xs text-white/60">
             {index + 1} / {photos.length} · {formatDate(photo.timestamp, lang)}
           </p>
@@ -77,7 +88,10 @@ function Lightbox({ photos, index, onClose, onPrev, onNext, lang }) {
 
       {hasNext && (
         <button
-          onClick={(e) => { e.stopPropagation(); onNext() }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onNext();
+          }}
           className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-white/25 sm:right-5"
           aria-label="Next"
         >
@@ -93,12 +107,12 @@ function Lightbox({ photos, index, onClose, onPrev, onNext, lang }) {
         <XIcon />
       </button>
     </div>
-  )
+  );
 }
 
 function groupPhotos(photos) {
-  const albumMap = new Map()
-  const solo = []
+  const albumMap = new Map();
+  const solo = [];
 
   for (const photo of photos) {
     if (photo.albumId) {
@@ -108,96 +122,114 @@ function groupPhotos(photos) {
           albumTitle: photo.albumTitle || photo.title,
           timestamp: photo.timestamp,
           photos: [],
-        })
+        });
       }
-      albumMap.get(photo.albumId).photos.push(photo)
+      albumMap.get(photo.albumId).photos.push(photo);
     } else {
-      solo.push({ albumId: null, albumTitle: photo.title, timestamp: photo.timestamp, photos: [photo] })
+      solo.push({
+        albumId: null,
+        albumTitle: photo.title,
+        timestamp: photo.timestamp,
+        photos: [photo],
+      });
     }
   }
 
-  const albums = Array.from(albumMap.values())
-  const all = [...albums, ...solo]
+  const albums = Array.from(albumMap.values());
+  const all = [...albums, ...solo];
   all.sort((a, b) => {
-    const ta = a.timestamp?.toDate?.() ?? new Date(a.timestamp ?? 0)
-    const tb = b.timestamp?.toDate?.() ?? new Date(b.timestamp ?? 0)
-    return tb - ta
-  })
-  return all
+    const ta = a.timestamp?.toDate?.() ?? new Date(a.timestamp ?? 0);
+    const tb = b.timestamp?.toDate?.() ?? new Date(b.timestamp ?? 0);
+    return tb - ta;
+  });
+  return all;
 }
 
 export default function PhotoGallery() {
-  const { lang, t } = useLanguage()
-  const g = (key) => t(`gallery.${key}`)
+  const { lang, t } = useLanguage();
+  const g = (key) => t(`gallery.${key}`);
 
-  const [photos, setPhotos] = useState([])
-  const [status, setStatus] = useState('loading')
-  const [lightbox, setLightbox] = useState(null) // { photos, index }
+  const [photos, setPhotos] = useState([]);
+  const [status, setStatus] = useState("loading");
+  const [lightbox, setLightbox] = useState(null); // { photos, index }
 
   useEffect(() => {
     const fetch = async () => {
       try {
-        const q = query(collection(db, 'gallery'), orderBy('timestamp', 'desc'), limit(200))
-        const snap = await getDocs(q)
-        setPhotos(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
-        setStatus('success')
+        const q = query(
+          collection(db, "gallery"),
+          orderBy("timestamp", "desc"),
+          limit(200),
+        );
+        const snap = await getDocs(q);
+        setPhotos(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+        setStatus("success");
       } catch {
-        setStatus('error')
+        setStatus("error");
       }
-    }
-    fetch()
-  }, [])
+    };
+    fetch();
+  }, []);
 
-  const groups = groupPhotos(photos)
-  const totalPhotos = photos.length
+  const groups = groupPhotos(photos);
+  const totalPhotos = photos.length;
 
   const openAlbum = (group, startIndex = 0) =>
-    setLightbox({ photos: group.photos, index: startIndex })
+    setLightbox({ photos: group.photos, index: startIndex });
 
-  const closeLightbox = () => setLightbox(null)
-  const goPrev = () => setLightbox((lb) => ({ ...lb, index: Math.max(0, lb.index - 1) }))
-  const goNext = () => setLightbox((lb) => ({ ...lb, index: Math.min(lb.photos.length - 1, lb.index + 1) }))
+  const closeLightbox = () => setLightbox(null);
+  const goPrev = () =>
+    setLightbox((lb) => ({ ...lb, index: Math.max(0, lb.index - 1) }));
+  const goNext = () =>
+    setLightbox((lb) => ({
+      ...lb,
+      index: Math.min(lb.photos.length - 1, lb.index + 1),
+    }));
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <SEO
         lang={lang}
-        titleKo="갤러리 | 라이프치히한인교회"
+        titleKo="갤러리 | 라이프치히 한인교회"
         titleDe="Galerie | Koreanische Gemeinde Leipzig"
-        descKo="라이프치히한인교회의 소중한 순간들을 사진으로 만나보세요."
+        descKo="라이프치히 한인교회의 소중한 순간들을 사진으로 만나보세요."
         descDe="Fotos und Erinnerungen aus dem Leben der Koreanischen Gnadengemeinde."
       />
       <div className="mb-6">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900">{g('title')}</h2>
-        <p className="mt-1 text-sm text-gray-500">{g('subtitle')}</p>
+        <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+          {g("title")}
+        </h2>
+        <p className="mt-1 text-sm text-gray-500">{g("subtitle")}</p>
       </div>
 
-      {status === 'loading' && (
+      {status === "loading" && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {Array.from({ length: 8 }).map((_, i) => <SkeletonCard key={i} />)}
+          {Array.from({ length: 8 }).map((_, i) => (
+            <SkeletonCard key={i} />
+          ))}
         </div>
       )}
 
-      {status === 'error' && (
+      {status === "error" && (
         <div className="rounded-xl bg-red-50 px-5 py-8 text-center text-sm text-red-600 ring-1 ring-red-100">
-          {g('error')}
+          {g("error")}
         </div>
       )}
 
-      {status === 'success' && groups.length === 0 && (
+      {status === "success" && groups.length === 0 && (
         <div className="rounded-xl bg-gray-50 px-5 py-20 text-center ring-1 ring-gray-100">
           <PhotoIcon />
-          <p className="mt-3 text-sm font-medium text-gray-600">{g('empty')}</p>
-          <p className="mt-1 text-xs text-gray-400">{g('emptyNote')}</p>
+          <p className="mt-3 text-sm font-medium text-gray-600">{g("empty")}</p>
+          <p className="mt-1 text-xs text-gray-400">{g("emptyNote")}</p>
         </div>
       )}
 
-      {status === 'success' && groups.length > 0 && (
+      {status === "success" && groups.length > 0 && (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {groups.map((group) => {
-              const cover = group.photos[0]
-              const isAlbum = group.photos.length > 1
+              const cover = group.photos[0];
+              const isAlbum = group.photos.length > 1;
               return (
                 <button
                   key={group.albumId ?? cover.id}
@@ -222,15 +254,19 @@ export default function PhotoGallery() {
                     )}
                   </div>
                   <div className="p-3">
-                    <p className="truncate text-sm font-medium text-gray-800">{group.albumTitle}</p>
-                    <p className="mt-0.5 text-xs text-gray-400">{formatDate(group.timestamp, lang)}</p>
+                    <p className="truncate text-sm font-medium text-gray-800">
+                      {group.albumTitle}
+                    </p>
+                    <p className="mt-0.5 text-xs text-gray-400">
+                      {formatDate(group.timestamp, lang)}
+                    </p>
                   </div>
                 </button>
-              )
+              );
             })}
           </div>
           <p className="mt-6 text-center text-xs text-gray-400">
-            {t('gallery.photoCount')(totalPhotos)}
+            {t("gallery.photoCount")(totalPhotos)}
           </p>
         </>
       )}
@@ -246,41 +282,95 @@ export default function PhotoGallery() {
         />
       )}
     </div>
-  )
+  );
 }
 
 function ZoomIcon() {
   return (
-    <svg className="h-7 w-7 text-white opacity-0 drop-shadow-lg transition group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+    <svg
+      className="h-7 w-7 text-white opacity-0 drop-shadow-lg transition group-hover:opacity-100"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"
+      />
     </svg>
-  )
+  );
 }
 function GridIcon() {
   return (
-    <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+    <svg
+      className="h-3 w-3"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2.5}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"
+      />
     </svg>
-  )
+  );
 }
 function PhotoIcon() {
   return (
-    <svg className="mx-auto h-10 w-10 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+    <svg
+      className="mx-auto h-10 w-10 text-gray-300"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={1.5}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+      />
     </svg>
-  )
+  );
 }
 function XIcon() {
   return (
-    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+    <svg
+      className="h-5 w-5"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6 18L18 6M6 6l12 12"
+      />
     </svg>
-  )
+  );
 }
 function ChevronIcon({ dir }) {
   return (
-    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d={dir === 'left' ? 'M15.75 19.5L8.25 12l7.5-7.5' : 'M8.25 4.5l7.5 7.5-7.5 7.5'} />
+    <svg
+      className="h-5 w-5"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2.5}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d={
+          dir === "left"
+            ? "M15.75 19.5L8.25 12l7.5-7.5"
+            : "M8.25 4.5l7.5 7.5-7.5 7.5"
+        }
+      />
     </svg>
-  )
+  );
 }

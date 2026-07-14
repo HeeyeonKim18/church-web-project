@@ -8,31 +8,28 @@ import ChangePasswordModal from './ChangePasswordModal'
 import SiteSettingsAdmin from './SiteSettingsAdmin'
 import ChurchInfoAdmin from './ChurchInfoAdmin'
 import ContentManager from './ContentManager'
+import AccountManager from './AccountManager'
 import { compressImage } from '../utils/compressImage'
 
 // ─── constants ────────────────────────────────────────────────────────────────
 
 const CATEGORY_KEYS = {
-  notices:     ['General', 'Event', 'Urgent'],
-  youthEvents: ['Regular', 'Special', 'Retreat', 'Social'],
-  youthGallery:['Worship', 'Event', 'Fellowship', 'Other'],
+  notices: ['General', 'Event', 'Urgent'],
 }
 
 const ACCEPT = {
-  bulletins:   '.pdf,.doc,.docx,.png,.jpg,.jpeg,.webp',
-  gallery:     '.png,.jpg,.jpeg,.webp,.gif,.svg',
-  youthGallery:'.png,.jpg,.jpeg,.webp,.gif',
+  bulletins: '.pdf,.doc,.docx,.png,.jpg,.jpeg,.webp',
+  gallery:   '.png,.jpg,.jpeg,.webp,.gif,.svg',
 }
 
 const COMPRESS_OPTIONS = {
-  bulletins:   { maxSide: 1200, quality: 0.85 },
-  gallery:     { maxSide: 1920, quality: 0.82 },
-  youthGallery:{ maxSide: 1920, quality: 0.82 },
+  bulletins: { maxSide: 1200, quality: 0.85 },
+  gallery:   { maxSide: 1920, quality: 0.82 },
 }
 
-const MULTI_SECTIONS = new Set(['gallery', 'youthGallery'])
+const MULTI_SECTIONS = new Set(['gallery'])
 
-const TEXT_COLLECTIONS = new Set(['notices', 'youthEvents'])
+const TEXT_COLLECTIONS = new Set(['notices'])
 
 const SIDEBAR_GROUPS = [
   {
@@ -44,13 +41,6 @@ const SIDEBAR_GROUPS = [
     ],
   },
   {
-    label: { ko: '청년부', de: 'Jugendgruppe' },
-    items: [
-      { key: 'youthGallery', label: { ko: '청년부 사진', de: 'JG-Fotos'    }, icon: <CameraIcon />   },
-      { key: 'youthEvents',  label: { ko: '청년부 행사', de: 'JG-Termine'  }, icon: <CalendarIcon /> },
-    ],
-  },
-  {
     label: { ko: '설정', de: 'Einstellungen' },
     items: [
       { key: 'settings',    label: { ko: '사이트 설정', de: 'Website'      }, icon: <CogIcon />      },
@@ -59,14 +49,20 @@ const SIDEBAR_GROUPS = [
   },
 ]
 
+const SUPER_ADMIN_GROUP = {
+  label: { ko: '계정 관리', de: 'Konten' },
+  items: [
+    { key: 'accounts', label: { ko: '부관리자 계정', de: 'Unteradmins' }, icon: <UsersIcon /> },
+  ],
+}
+
 const SECTION_SUBTITLES = {
-  bulletins:   { ko: '주보 파일을 업로드하세요.',          de: 'Gemeindeblatt-Dateien hochladen.' },
-  gallery:     { ko: '교회 사진을 업로드하세요.',           de: 'Kirchenfotos hochladen.'         },
-  notices:     { ko: '새 공지사항을 작성하세요.',           de: 'Neue Ankündigung verfassen.'     },
-  youthGallery:{ ko: '청년부 사진을 업로드하세요.',         de: 'JG-Fotos hochladen.'             },
-  youthEvents: { ko: '청년부 행사 내용을 등록하세요.',      de: 'JG-Veranstaltung eintragen.'    },
-  settings:    { ko: '홈 배경 사진과 교회 로고를 설정하세요.', de: 'Hintergrundbild und Logo konfigurieren.' },
-  churchInfo:  { ko: '표어, 교회 소개, 예배 시간을 편집하세요.',  de: 'Motto, Vorstellung und Gottesdienstzeiten bearbeiten.' },
+  bulletins:  { ko: '주보 파일을 업로드하세요.',              de: 'Gemeindeblatt-Dateien hochladen.' },
+  gallery:    { ko: '교회 사진을 업로드하세요.',               de: 'Kirchenfotos hochladen.'         },
+  notices:    { ko: '새 공지사항을 작성하세요.',               de: 'Neue Ankündigung verfassen.'     },
+  settings:   { ko: '홈 배경 사진과 교회 로고를 설정하세요.',  de: 'Hintergrundbild und Logo konfigurieren.' },
+  churchInfo: { ko: '표어, 교회 소개, 예배 시간을 편집하세요.', de: 'Motto, Vorstellung und Gottesdienstzeiten bearbeiten.' },
+  accounts:   { ko: '부관리자 계정을 생성하고 관리합니다.',    de: 'Unteradmin-Konten verwalten.' },
 }
 
 const ALL_ITEMS = SIDEBAR_GROUPS.flatMap((g) => g.items)
@@ -75,8 +71,13 @@ const ALL_ITEMS = SIDEBAR_GROUPS.flatMap((g) => g.items)
 
 export default function AdminUpload() {
   const { t, tCat, lang } = useLanguage()
-  const { currentUser, logout } = useAuth()
+  const { currentUser, logout, isSuperAdmin } = useAuth()
   const a = (key) => t(`admin.${key}`)
+
+  const visibleGroups = isSuperAdmin
+    ? [...SIDEBAR_GROUPS, SUPER_ADMIN_GROUP]
+    : SIDEBAR_GROUPS
+  const allVisibleItems = visibleGroups.flatMap((g) => g.items)
 
   const [changePwOpen, setChangePwOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('bulletins')
@@ -255,9 +256,10 @@ export default function AdminUpload() {
     }
   }
 
-  const activeItem = ALL_ITEMS.find((i) => i.key === activeSection)
+  const activeItem = allVisibleItems.find((i) => i.key === activeSection)
   const isSettings = activeSection === 'settings'
   const isChurchInfo = activeSection === 'churchInfo'
+  const isAccounts = activeSection === 'accounts'
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
@@ -291,12 +293,13 @@ export default function AdminUpload() {
         </div>
       </header>
 
-      <div className="flex flex-1">
+
+<div className="flex flex-1">
 
         {/* ── Sidebar (desktop) ──────────────────────────────── */}
         <aside className="hidden w-56 shrink-0 border-r border-gray-100 bg-white lg:block">
           <nav className="sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto p-3 pt-4">
-            {SIDEBAR_GROUPS.map((group) => (
+            {visibleGroups.map((group) => (
               <div key={group.label.ko} className="mb-5">
                 <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
                   {groupLabelOf(group)}
@@ -330,7 +333,7 @@ export default function AdminUpload() {
 
           {/* Mobile tab strip */}
           <div className="flex gap-1.5 overflow-x-auto border-b border-gray-100 bg-white px-4 py-2.5 lg:hidden">
-            {ALL_ITEMS.map((item) => (
+            {allVisibleItems.map((item) => (
               <button
                 key={item.key}
                 onClick={() => handleSectionChange(item.key)}
@@ -365,7 +368,7 @@ export default function AdminUpload() {
             </div>
 
             {/* ── View tabs (upload sections only) ── */}
-            {!isSettings && !isChurchInfo && (
+            {!isSettings && !isChurchInfo && !isAccounts && (
               <div className="mb-6 flex gap-1 rounded-xl bg-gray-100 p-1 w-fit">
                 {[
                   { key: 'upload', label: '새로 추가' },
@@ -392,13 +395,16 @@ export default function AdminUpload() {
             {/* ── Church Info ── */}
             {isChurchInfo && <ChurchInfoAdmin />}
 
+            {/* ── Accounts (Super Admin only) ── */}
+            {isAccounts && <AccountManager />}
+
             {/* ── Content manager ── */}
-            {!isSettings && !isChurchInfo && view === 'manage' && (
+            {!isSettings && !isChurchInfo && !isAccounts && view === 'manage' && (
               <ContentManager section={activeSection} />
             )}
 
             {/* ── Upload form ── */}
-            {!isSettings && !isChurchInfo && view === 'upload' && (
+            {!isSettings && !isChurchInfo && !isAccounts && view === 'upload' && (
               <div className="mx-auto max-w-xl">
                 <div className="rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
                   <form onSubmit={handleSubmit} className="space-y-5 px-6 py-6">
@@ -713,4 +719,7 @@ function SparkleIcon() {
 }
 function InfoIcon() {
   return <svg className="h-full w-full" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>
+}
+function UsersIcon() {
+  return <svg className="h-full w-full" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
 }

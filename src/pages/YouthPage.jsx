@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
+import { useChurchInfo } from '../contexts/ChurchInfoContext'
 
 const VALUE_STYLES = [
   { bg: 'bg-violet-50', text: 'text-violet-500' },
@@ -8,16 +8,25 @@ const VALUE_STYLES = [
 ]
 const VALUE_ICONS = [<PrayIcon />, <BookOpenIcon />, <SparkIcon />]
 
-const QUICK_LINKS = [
-  { to: '/youth/worship', icon: <SunQIcon />, labelKey: 'youthWorship', color: 'bg-amber-50 text-amber-600 ring-amber-100' },
-  { to: '/youth/events', icon: <CalIcon />, labelKey: 'youthEvents', color: 'bg-violet-50 text-violet-600 ring-violet-100' },
-  { to: '/youth/gallery', icon: <PhotoQIcon />, labelKey: 'youthGallery', color: 'bg-rose-50 text-rose-600 ring-rose-100' },
+const DAY_STYLES = [
+  { card: 'bg-amber-50 ring-amber-100', tag: 'bg-amber-100 text-amber-700' },
+  { card: 'bg-violet-50 ring-violet-100', tag: 'bg-violet-100 text-violet-700' },
 ]
+
+const DORM_ICONS = {
+  location: <LocationIcon />,
+  people: <PeopleIcon />,
+  money: <MoneyIcon />,
+  community: <HeartIcon />,
+}
 
 export default function YouthPage() {
   const { t } = useLanguage()
+  const info = useChurchInfo()
   const y = (key) => t(`youth.${key}`)
   const values = y('values')
+  const services = y('services')
+  const dormDetails = y('dormDetails')
 
   return (
     <main>
@@ -36,37 +45,7 @@ export default function YouthPage() {
         </div>
       </section>
 
-      {/* ── Quick links ── */}
-      <section className="px-4 py-12 sm:py-16">
-        <div className="mx-auto max-w-4xl">
-          <div className="grid gap-4 sm:grid-cols-3">
-            {QUICK_LINKS.map(({ to, icon, labelKey, color }) => (
-              <Link
-                key={to}
-                to={to}
-                className={`group flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 transition hover:shadow-md ${color.split(' ')[2]}`}
-              >
-                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${color.split(' ')[0]} ${color.split(' ')[1]}`}>
-                  {icon}
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-900 group-hover:text-violet-600 transition-colors">
-                    {t(`nav.${labelKey}`)}
-                  </p>
-                  <p className="mt-0.5 flex items-center gap-1 text-xs text-gray-400 group-hover:text-violet-500 transition-colors">
-                    바로 가기
-                    <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Who we are ── */}
+      {/* ── 사역 소개 ── */}
       <section className="bg-gray-50 px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
@@ -79,7 +58,6 @@ export default function YouthPage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-gray-500">{y('introBody')}</p>
             </div>
-            {/* Decorative quote card */}
             <div className="rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-700 p-8 text-white">
               <div className="mb-4 text-3xl font-black text-violet-300">"</div>
               <p className="text-lg font-semibold leading-snug">
@@ -91,21 +69,8 @@ export default function YouthPage() {
               <footer className="mt-4 text-xs text-violet-300">전도서 / Prediger 11:9</footer>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ── Values ── */}
-      <section className="px-4 py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl">
-          <div className="text-center">
-            <span className="text-xs font-semibold uppercase tracking-widest text-violet-500">
-              {y('joinEyebrow')}
-            </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-              우리가 함께하는 방식 / Wie wir gemeinsam sind
-            </h2>
-          </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-3">
             {values.map((card, i) => (
               <div key={i} className="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-100">
                 <div className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl ${VALUE_STYLES[i].bg} ${VALUE_STYLES[i].text}`}>
@@ -119,21 +84,95 @@ export default function YouthPage() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
+      {/* ── 예배시간 ── */}
       <section className="px-4 py-16 sm:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-700 px-8 py-12 sm:px-16">
-            <span className="text-xs font-semibold uppercase tracking-widest text-violet-300">
-              {y('joinEyebrow')}
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center">
+            <span className="text-xs font-semibold uppercase tracking-widest text-violet-500">
+              {y('scheduleEyebrow')}
             </span>
-            <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">{y('joinTitle')}</h2>
-            <p className="mt-4 text-base text-violet-100">{y('joinBody')}</p>
-            <Link
-              to="/youth/worship"
-              className="mt-8 inline-block rounded-xl bg-white px-8 py-3 text-sm font-semibold text-violet-700 transition hover:bg-violet-50"
-            >
-              {y('joinButton')}
-            </Link>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+              {y('scheduleTitle')}
+            </h2>
+            <p className="mt-3 text-sm text-gray-500">{y('worshipSubtitle')}</p>
+          </div>
+          <div className="mt-10 space-y-5">
+            {services.map((svc, i) => (
+              <div key={i} className={`rounded-2xl p-6 ring-1 sm:p-8 ${DAY_STYLES[i % 2].card}`}>
+                <div className="mb-4 flex items-center gap-2">
+                  <span className="text-base font-bold text-gray-700">{svc.day}</span>
+                </div>
+                <div className="rounded-xl bg-white/70 p-5 ring-1 ring-white backdrop-blur-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-base font-semibold text-gray-900">{svc.name}</h3>
+                    <span className="shrink-0 text-base font-bold text-gray-900">{svc.time}</span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-gray-500">{svc.duration}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-600">{svc.desc}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {svc.tags.map((tag) => (
+                      <span key={tag} className={`rounded-full px-2 py-0.5 text-xs font-medium ${DAY_STYLES[i % 2].tag}`}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 기숙사 정보 ── */}
+      <section className="bg-gray-50 px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center">
+            <span className="text-xs font-semibold uppercase tracking-widest text-violet-500">
+              {y('dormEyebrow')}
+            </span>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+              {y('dormTitle')}
+            </h2>
+            <p className="mt-3 max-w-2xl mx-auto text-sm leading-relaxed text-gray-500">{y('dormSubtitle')}</p>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-2xl bg-white ring-1 ring-gray-200 shadow-sm">
+            <div className="bg-gradient-to-br from-violet-600 to-indigo-700 px-8 py-10 text-white">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20">
+                  <BuildingIcon />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold">{y('dormTitle')}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-violet-100">{y('dormBody')}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-0 divide-y divide-gray-100 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              {dormDetails.map((item, i) => (
+                <div key={i} className={`p-6 ${i >= 2 ? 'sm:border-t sm:border-gray-100' : ''}`}>
+                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-500">
+                    {DORM_ICONS[item.icon]}
+                  </div>
+                  <h4 className="text-sm font-semibold text-gray-900">{item.title}</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-gray-500">{item.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="border-t border-gray-100 bg-violet-50 px-6 py-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-gray-600">{y('dormNote')}</p>
+                <a
+                  href={`mailto:${info?.email || ''}`}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+                >
+                  <MailIcon />
+                  {y('dormContact')}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -150,12 +189,21 @@ function BookOpenIcon() {
 function SparkIcon() {
   return <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
 }
-function SunQIcon() {
-  return <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+function BuildingIcon() {
+  return <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
 }
-function CalIcon() {
-  return <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+function LocationIcon() {
+  return <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
 }
-function PhotoQIcon() {
-  return <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+function PeopleIcon() {
+  return <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
+}
+function MoneyIcon() {
+  return <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" /></svg>
+}
+function HeartIcon() {
+  return <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
+}
+function MailIcon() {
+  return <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
 }

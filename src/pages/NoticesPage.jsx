@@ -1,61 +1,72 @@
-import { useState, useEffect } from 'react'
-import { collection, query, orderBy, limit, getDocs } from 'firebase/firestore'
-import { db } from '../firebaseConfig'
-import { useLanguage } from '../i18n/LanguageContext'
-import SEO from '../components/SEO'
+import { useState, useEffect } from "react";
+import { collection, query, orderBy, limit, getDocs } from "firebase/firestore";
+import { db } from "../firebaseConfig";
+import { useLanguage } from "../i18n/LanguageContext";
+import SEO from "../components/SEO";
 
 const CAT_STYLES = {
-  Urgent: 'bg-red-100 text-red-700',
-  Event: 'bg-amber-100 text-amber-700',
-  General: 'bg-gray-100 text-gray-600',
-}
+  Urgent: "bg-red-100 text-red-700",
+  Event: "bg-amber-100 text-amber-700",
+  General: "bg-gray-100 text-gray-600",
+};
 
 export default function NoticesPage() {
-  const { t, tCat, lang } = useLanguage()
-  const n = (key) => t(`notices.${key}`)
+  const { t, tCat, lang } = useLanguage();
+  const n = (key) => t(`notices.${key}`);
 
-  const [notices, setNotices] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-  const [filter, setFilter] = useState('All')
-  const [selected, setSelected] = useState(null)
+  const [notices, setNotices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState("All");
+  const [selected, setSelected] = useState(null);
 
   useEffect(() => {
     const fetchNotices = async () => {
-      setLoading(true)
-      setError('')
+      setLoading(true);
+      setError("");
       try {
-        const q = query(collection(db, 'notices'), orderBy('timestamp', 'desc'), limit(100))
-        const snap = await getDocs(q)
-        const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+        const q = query(
+          collection(db, "notices"),
+          orderBy("timestamp", "desc"),
+          limit(100),
+        );
+        const snap = await getDocs(q);
+        const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         // pinned first, then by timestamp (already ordered by timestamp desc)
-        docs.sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0))
-        setNotices(docs)
+        docs.sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
+        setNotices(docs);
       } catch {
-        setError(n('error'))
+        setError(n("error"));
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
-    fetchNotices()
-  }, [])
+    };
+    fetchNotices();
+  }, []);
 
-  const cats = ['All', ...Array.from(new Set(notices.map((n) => n.category)))]
-  const filtered = filter === 'All' ? notices : notices.filter((item) => item.category === filter)
+  const cats = ["All", ...Array.from(new Set(notices.map((n) => n.category)))];
+  const filtered =
+    filter === "All"
+      ? notices
+      : notices.filter((item) => item.category === filter);
 
   const formatDate = (ts) => {
-    if (!ts) return ''
-    const d = ts.toDate ? ts.toDate() : new Date(ts)
-    return d.toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'de-DE', { year: 'numeric', month: 'long', day: 'numeric' })
-  }
+    if (!ts) return "";
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString(lang === "ko" ? "ko-KR" : "de-DE", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
 
   return (
     <main>
       <SEO
         lang={lang}
-        titleKo="공지사항 | 라이프치히한인교회"
+        titleKo="공지사항 | 라이프치히 한인교회"
         titleDe="Ankündigungen | Koreanische Gemeinde Leipzig"
-        descKo="라이프치히한인교회의 최신 공지사항을 확인하세요."
+        descKo="라이프치히 한인교회의 최신 공지사항을 확인하세요."
         descDe="Aktuelle Ankündigungen und Neuigkeiten der Koreanischen Gnadengemeinde."
       />
       {/* Hero */}
@@ -64,12 +75,14 @@ export default function NoticesPage() {
         <div className="pointer-events-none absolute -bottom-12 -left-12 h-52 w-52 rounded-full bg-purple-500/30 blur-3xl" />
         <div className="relative mx-auto max-w-2xl text-center">
           <span className="mb-4 inline-block rounded-full bg-white/15 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-white">
-            {n('title')}
+            {n("title")}
           </span>
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            {n('title')}
+            {n("title")}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-indigo-100 sm:text-lg">{n('subtitle')}</p>
+          <p className="mt-4 text-base leading-relaxed text-indigo-100 sm:text-lg">
+            {n("subtitle")}
+          </p>
         </div>
       </section>
 
@@ -85,11 +98,11 @@ export default function NoticesPage() {
                   onClick={() => setFilter(cat)}
                   className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                     filter === cat
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      ? "bg-indigo-600 text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
-                  {cat === 'All' ? n('all') : tCat('notices', cat)}
+                  {cat === "All" ? n("all") : tCat("notices", cat)}
                 </button>
               ))}
             </div>
@@ -104,7 +117,9 @@ export default function NoticesPage() {
 
           {/* Error */}
           {!loading && error && (
-            <div className="rounded-xl bg-red-50 px-5 py-4 text-sm text-red-700 ring-1 ring-red-100">{error}</div>
+            <div className="rounded-xl bg-red-50 px-5 py-4 text-sm text-red-700 ring-1 ring-red-100">
+              {error}
+            </div>
           )}
 
           {/* Empty */}
@@ -113,8 +128,8 @@ export default function NoticesPage() {
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100">
                 <BellIcon className="h-8 w-8 text-gray-300" />
               </div>
-              <p className="font-medium text-gray-700">{n('empty')}</p>
-              <p className="mt-1 text-sm text-gray-400">{n('emptyNote')}</p>
+              <p className="font-medium text-gray-700">{n("empty")}</p>
+              <p className="mt-1 text-sm text-gray-400">{n("emptyNote")}</p>
             </div>
           )}
 
@@ -133,15 +148,19 @@ export default function NoticesPage() {
                       )}
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${CAT_STYLES[item.category] ?? CAT_STYLES.General}`}>
-                            {tCat('notices', item.category)}
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-xs font-semibold ${CAT_STYLES[item.category] ?? CAT_STYLES.General}`}
+                          >
+                            {tCat("notices", item.category)}
                           </span>
                           {item.isPinned && (
                             <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-600">
-                              {n('pinned')}
+                              {n("pinned")}
                             </span>
                           )}
-                          <span className="text-xs text-gray-400">{formatDate(item.timestamp)}</span>
+                          <span className="text-xs text-gray-400">
+                            {formatDate(item.timestamp)}
+                          </span>
                         </div>
                         <h3 className="mt-1.5 text-sm font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors">
                           {item.title}
@@ -164,21 +183,27 @@ export default function NoticesPage() {
       {selected && (
         <div
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 px-0 pb-0 sm:items-center sm:px-4 sm:pb-4"
-          onClick={(e) => { if (e.target === e.currentTarget) setSelected(null) }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelected(null);
+          }}
         >
           <div className="w-full max-w-lg overflow-hidden rounded-t-3xl bg-white sm:rounded-2xl">
             {/* Modal header */}
             <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-6 py-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${CAT_STYLES[selected.category] ?? CAT_STYLES.General}`}>
-                  {tCat('notices', selected.category)}
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs font-semibold ${CAT_STYLES[selected.category] ?? CAT_STYLES.General}`}
+                >
+                  {tCat("notices", selected.category)}
                 </span>
                 {selected.isPinned && (
                   <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-600">
-                    {n('pinned')}
+                    {n("pinned")}
                   </span>
                 )}
-                <span className="text-xs text-gray-400">{formatDate(selected.timestamp)}</span>
+                <span className="text-xs text-gray-400">
+                  {formatDate(selected.timestamp)}
+                </span>
               </div>
               <button
                 onClick={() => setSelected(null)}
@@ -189,7 +214,9 @@ export default function NoticesPage() {
             </div>
             {/* Modal body */}
             <div className="max-h-[70vh] overflow-y-auto px-6 py-5">
-              <h2 className="text-lg font-bold text-gray-900">{selected.title}</h2>
+              <h2 className="text-lg font-bold text-gray-900">
+                {selected.title}
+              </h2>
               <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-gray-600">
                 {selected.content}
               </p>
@@ -200,41 +227,71 @@ export default function NoticesPage() {
                 onClick={() => setSelected(null)}
                 className="w-full rounded-xl bg-gray-100 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-200"
               >
-                {n('close')}
+                {n("close")}
               </button>
             </div>
           </div>
         </div>
       )}
     </main>
-  )
+  );
 }
 
 function BellIcon({ className }) {
   return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+    <svg
+      className={className}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={1.5}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+      />
     </svg>
-  )
+  );
 }
 function PinIcon({ className }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
       <path d="M11 .5a.5.5 0 01.5-.5h1a.5.5 0 010 1h-.5v7.586l5.146 5.146A.5.5 0 0117 14.5v1a.5.5 0 01-.5.5H12v6.5a.5.5 0 01-1 0V16H7.5a.5.5 0 01-.5-.5v-1a.5.5 0 01.146-.354L12.5 8.586V1h-.5a.5.5 0 01-.5-.5z" />
     </svg>
-  )
+  );
 }
 function ChevronRightIcon({ className }) {
   return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+    <svg
+      className={className}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M8.25 4.5l7.5 7.5-7.5 7.5"
+      />
     </svg>
-  )
+  );
 }
 function XIcon() {
   return (
-    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+    <svg
+      className="h-4 w-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6 18L18 6M6 6l12 12"
+      />
     </svg>
-  )
+  );
 }
