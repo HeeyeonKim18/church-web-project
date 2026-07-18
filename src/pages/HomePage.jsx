@@ -113,7 +113,10 @@ export default function HomePage() {
           <span className="mb-4 inline-block rounded-full bg-white/15 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-white">
             {h("heroEyebrow")}
           </span>
-          <h1 className="whitespace-pre-line text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1
+            className="whitespace-pre-line text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+            style={{ textShadow: '0 2px 12px rgba(30,27,75,0.55)' }}
+          >
             {h("churchName")}
           </h1>
           <p className="mt-5 text-base leading-relaxed text-indigo-100 sm:text-lg">
@@ -122,7 +125,7 @@ export default function HomePage() {
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
               to="/bulletins"
-              className="w-full rounded-xl bg-white px-6 py-3 text-sm font-semibold text-indigo-600 shadow-sm transition hover:bg-indigo-50 sm:w-auto"
+              className="w-full rounded-xl bg-white px-6 py-3 text-sm font-semibold text-indigo-800 shadow-md transition hover:bg-indigo-50 sm:w-auto"
             >
               {h("ctaBulletins")}
             </Link>
@@ -133,6 +136,20 @@ export default function HomePage() {
               {h("ctaGallery")}
             </Link>
           </div>
+        </div>
+        {/* Soft wave transition into white content below */}
+        <div className="absolute bottom-0 left-0 right-0 leading-none">
+          <svg
+            viewBox="0 0 1440 52"
+            className="block w-full"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0,28 C240,52 480,8 720,32 C960,52 1200,16 1440,28 L1440,52 L0,52 Z"
+              fill="white"
+            />
+          </svg>
         </div>
       </section>
 
@@ -151,17 +168,19 @@ export default function HomePage() {
             {values.map((card, i) => (
               <div
                 key={i}
-                className="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-100"
+                className="flex flex-col justify-between rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-100"
               >
-                <div
-                  className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl ${VALUE_STYLES[i]}`}
-                >
-                  {VALUE_ICONS[i]}
+                <div>
+                  <div
+                    className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl ${VALUE_STYLES[i]}`}
+                  >
+                    {VALUE_ICONS[i]}
+                  </div>
+                  <h3 className="text-base font-semibold text-gray-900">
+                    {card.title}
+                  </h3>
                 </div>
-                <h3 className="text-base font-semibold text-gray-900">
-                  {card.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                <p className="mt-4 break-keep text-sm leading-relaxed text-gray-500">
                   {card.body}
                 </p>
               </div>
@@ -200,7 +219,7 @@ export default function HomePage() {
                   {svc.sessions.map((s) => (
                     <li
                       key={s.name}
-                      className="flex items-start justify-between gap-4"
+                      className="flex items-start justify-between gap-2"
                     >
                       <div>
                         <p className="text-sm text-gray-600">{s.name}</p>
@@ -210,7 +229,7 @@ export default function HomePage() {
                           </p>
                         )}
                       </div>
-                      <span className="shrink-0 text-sm font-semibold text-gray-900">
+                      <span className="shrink-0 tabular-nums text-sm font-bold text-gray-900">
                         {s.time}
                       </span>
                     </li>
@@ -252,7 +271,7 @@ export default function HomePage() {
       <section className="px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <SectionHeader eyebrow={h("mapEyebrow")} title={h("mapTitle")} />
-          <div className="mt-10 overflow-hidden rounded-2xl shadow-sm ring-1 ring-gray-200">
+          <div className="mt-10 isolate overflow-hidden rounded-2xl shadow-sm ring-1 ring-gray-200">
             <iframe
               title="Church Location"
               src="https://maps.google.com/maps?q=Eisenbahnstra%C3%9Fe+17,+04315+Leipzig,+Germany&output=embed"
@@ -270,7 +289,7 @@ export default function HomePage() {
                 { label: h("contactPhone"), value: phone },
                 { label: h("contactEmail"), value: email },
               ].map((item) => (
-                <div key={item.label} className="px-5 py-4">
+                <div key={item.label} className="px-5 py-5">
                   <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                     {item.label}
                   </p>

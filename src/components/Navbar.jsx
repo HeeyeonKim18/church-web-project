@@ -55,7 +55,7 @@ export default function Navbar() {
               <CrossIcon />
             </div>
           )}
-          <span className="whitespace-nowrap text-sm font-bold text-gray-900">{t('nav.churchName')}</span>
+          <span className="max-w-[175px] text-xs font-bold leading-tight text-gray-900">{t('nav.churchName')}</span>
         </NavLink>
 
         {/* Guaranteed minimum gap between logo and nav */}

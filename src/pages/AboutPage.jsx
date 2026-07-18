@@ -111,17 +111,19 @@ export default function AboutPage() {
             {values.map((card, i) => (
               <div
                 key={i}
-                className="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-100"
+                className="flex flex-col justify-between rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-100"
               >
-                <div
-                  className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl ${VALUE_STYLES[i]}`}
-                >
-                  {VALUE_ICONS[i]}
+                <div>
+                  <div
+                    className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl ${VALUE_STYLES[i]}`}
+                  >
+                    {VALUE_ICONS[i]}
+                  </div>
+                  <h3 className="text-base font-semibold text-gray-900">
+                    {card.title}
+                  </h3>
                 </div>
-                <h3 className="text-base font-semibold text-gray-900">
-                  {card.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                <p className="mt-4 break-keep text-sm leading-relaxed text-gray-500">
                   {card.body}
                 </p>
               </div>

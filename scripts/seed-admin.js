@@ -14,21 +14,29 @@ const apiKey = get("VITE_FIREBASE_API_KEY");
 const projectId = get("VITE_FIREBASE_PROJECT_ID");
 
 if (!apiKey || !projectId) {
-  console.error("Could not read VITE_FIREBASE_API_KEY or VITE_FIREBASE_PROJECT_ID from .env.local");
+  console.error(
+    "Could not read VITE_FIREBASE_API_KEY or VITE_FIREBASE_PROJECT_ID from .env.local",
+  );
   process.exit(1);
 }
 
-const DEFAULT_EMAIL = "admin@admin.com";
-const DEFAULT_PASSWORD = "ChUrCh9988#$!%";
+// Optional CLI overrides: node scripts/seed-admin.js <email> <password>
+const [, , argEmail, argPassword] = process.argv;
+const DEFAULT_EMAIL = argEmail || "admin@admin.com";
+const DEFAULT_PASSWORD = argPassword || "church1234!";
 
 const AUTH_BASE = `https://identitytoolkit.googleapis.com/v1/accounts`;
-const FS_BASE   = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
+const FS_BASE = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
 
 async function signIn() {
   const res = await fetch(`${AUTH_BASE}:signInWithPassword?key=${apiKey}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: DEFAULT_EMAIL, password: DEFAULT_PASSWORD, returnSecureToken: true }),
+    body: JSON.stringify({
+      email: DEFAULT_EMAIL,
+      password: DEFAULT_PASSWORD,
+      returnSecureToken: true,
+    }),
   });
   return res.json();
 }
@@ -37,7 +45,11 @@ async function signUp() {
   const res = await fetch(`${AUTH_BASE}:signUp?key=${apiKey}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: DEFAULT_EMAIL, password: DEFAULT_PASSWORD, returnSecureToken: true }),
+    body: JSON.stringify({
+      email: DEFAULT_EMAIL,
+      password: DEFAULT_PASSWORD,
+      returnSecureToken: true,
+    }),
   });
   return res.json();
 }
@@ -48,12 +60,12 @@ async function writeRoleDoc(uid, idToken) {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${idToken}`,
+      Authorization: `Bearer ${idToken}`,
     },
     body: JSON.stringify({
       fields: {
-        role:        { stringValue: "superAdmin" },
-        email:       { stringValue: DEFAULT_EMAIL },
+        role: { stringValue: "superAdmin" },
+        email: { stringValue: DEFAULT_EMAIL },
         displayName: { stringValue: "Super Admin" },
       },
     }),
@@ -79,11 +91,13 @@ if (signUpData.error) {
     console.error("✗ Sign-in error:", signInData.error.message);
     process.exit(1);
   }
-  uid     = signInData.localId;
+  uid = signInData.localId;
   idToken = signInData.idToken;
-  console.log("✓ Admin account already exists — signing in to update role document.");
+  console.log(
+    "✓ Admin account already exists — signing in to update role document.",
+  );
 } else {
-  uid     = signUpData.localId;
+  uid = signUpData.localId;
   idToken = signUpData.idToken;
   console.log("✓ Admin account created successfully.");
 }
@@ -91,12 +105,19 @@ if (signUpData.error) {
 // Write (or overwrite) the Firestore role document
 const docData = await writeRoleDoc(uid, idToken);
 if (docData.error) {
-  console.error("✗ Failed to write Firestore role document:", docData.error.message);
-  console.error("  Make sure your Firestore rules allow the admin to write to users/{uid}.");
+  console.error(
+    "✗ Failed to write Firestore role document:",
+    docData.error.message,
+  );
+  console.error(
+    "  Make sure your Firestore rules allow the admin to write to users/{uid}.",
+  );
   process.exit(1);
 }
 
-console.log("✓ Firestore role document set  →  users/" + uid + "  (role: superAdmin)");
+console.log(
+  "✓ Firestore role document set  →  users/" + uid + "  (role: superAdmin)",
+);
 console.log("");
 console.log("  ID       : admin");
 console.log("  Password : " + DEFAULT_PASSWORD);

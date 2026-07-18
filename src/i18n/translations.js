@@ -521,7 +521,7 @@ export const translations = {
 
   de: {
     nav: {
-      churchName: "Koreanische Gemeinde Leipzig",
+      churchName: "Koreanisch Evangelische Gemeinde in Leipzig",
       home: "Startseite",
       notices: "Ankündigungen",
       youth: "Jugendgruppe & Wohnheim",
@@ -538,7 +538,7 @@ export const translations = {
     },
     home: {
       heroEyebrow: "Herzlich Willkommen",
-      churchName: "Koreanische\nGemeinde Leipzig",
+      churchName: "Koreanisch Evangelische\nGemeinde in Leipzig",
       tagline:
         "Ein Ort des Glaubens, der Hoffnung und der Liebe — wo jeder Mensch willkommen ist, jede Geschichte zählt und jedes Herz Ruhe finden kann.",
       ctaBulletins: "Gemeindeblatt ansehen",
@@ -626,11 +626,11 @@ export const translations = {
       contactEmail: "E-Mail",
       aboutCta: "Mehr über uns",
       worshipCta: "Alle Gottesdienste",
-      footer: "© {year} Koreanische Gemeinde Leipzig. Alle Rechte vorbehalten.",
+      footer: "© {year} Koreanisch Evangelische Gemeinde in Leipzig. Alle Rechte vorbehalten.",
     },
     about: {
       eyebrow: "Wir stellen uns vor",
-      title: "Koreanische Gemeinde Leipzig",
+      title: "Koreanisch Evangelische Gemeinde in Leipzig",
       subtitle:
         "Koreanische Gemeinschaft in Deutschland — vereint im Glauben und in der Liebe.",
       storyEyebrow: "Unsere Geschichte",
