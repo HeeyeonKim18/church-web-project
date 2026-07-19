@@ -234,7 +234,7 @@ export default function AdminUpload() {
         }
       } else {
         const ext = file.name.split('.').pop()
-        const filename = `${Date.now()}_${title.trim().replace(/\s+/g, '_')}.${ext}`
+        const filename = `${title.trim().replace(/\s+/g, '_')}.${ext}`
         const storageRef = ref(storage, `${activeSection}/${filename}`)
         const uploadTask = uploadBytesResumable(storageRef, file)
         await new Promise((resolve, reject) =>
@@ -245,7 +245,9 @@ export default function AdminUpload() {
         const downloadURL = await getDownloadURL(uploadTask.snapshot.ref)
         await addDoc(collection(db, activeSection), {
           title: title.trim(), category, downloadURL,
-          fileName: filename, fileType: file.type, fileSize: file.size,
+          fileName: filename,
+          storagePath: `${activeSection}/${filename}`,
+          fileType: file.type, fileSize: file.size,
           timestamp: serverTimestamp(),
         })
       }
