@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useLanguage } from "../i18n/LanguageContext";
 import SEO from "../components/SEO";
 
@@ -51,7 +52,7 @@ export default function WorshipPage() {
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {w("title")}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-indigo-100 sm:text-lg">
+          <p className="mt-4 px-4 text-base leading-relaxed text-indigo-100 break-keep sm:text-lg">
             {w("subtitle")}
           </p>
         </div>
@@ -149,6 +150,32 @@ export default function WorshipPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Offering CTA ── */}
+      <section className="px-4 py-10 sm:py-14">
+        <div className="mx-auto max-w-4xl">
+          <div className="flex flex-col items-center rounded-2xl bg-indigo-50 px-8 py-10 text-center ring-1 ring-indigo-100 sm:px-12 sm:py-12">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100">
+              <HeartOfferingIcon />
+            </div>
+            <h2 className="mb-3 text-xl font-bold text-gray-900 sm:text-2xl">
+              {lang === "ko" ? "온라인 헌금 안내" : "Online-Spende"}
+            </h2>
+            <p className="text-sm leading-relaxed text-gray-500 break-keep">
+              {lang === "ko"
+                ? "마음과 정성을 담아 하나님께 드리는 헌금 안내 및 계좌 정보를 확인하실 수 있습니다."
+                : "Informationen zur Banküberweisung, PayPal oder Wise finden Sie auf unserer Spendenseite."}
+            </p>
+            <Link
+              to="/offering"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            >
+              {lang === "ko" ? "헌금 안내 보기" : "Zur Spendenseite"}
+              <ArrowRightOfferingIcon />
+            </Link>
           </div>
         </div>
       </section>
@@ -315,6 +342,20 @@ function HandsIcon() {
         strokeLinejoin="round"
         d="M7.5 15h2.25m8.024-9.75c.011.05.028.1.052.148.591 1.2.924 2.55.924 3.977a8.96 8.96 0 01-.999 4.125m.023-8.25c-.076-.365.183-.75.575-.75h.908c.889 0 1.713.518 1.972 1.368.339 1.11.521 2.287.521 3.507 0 1.553-.295 3.036-.831 4.398-.306.774-1.086 1.227-1.918 1.227h-1.016a4.5 4.5 0 01-1.423-.23l-.294-.097a4.5 4.5 0 00-1.423-.23H6.504c-.618 0-1.217-.247-1.605-.729A11.95 11.95 0 013 12c0-1.553.295-3.036.831-4.398C4.137 6.77 4.917 6.317 5.75 6.317H6.75c.35 0 .686.07.998.2l.442.177A4.5 4.5 0 009.614 6.75h.386"
       />
+    </svg>
+  );
+}
+function HeartOfferingIcon() {
+  return (
+    <svg className="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+    </svg>
+  );
+}
+function ArrowRightOfferingIcon() {
+  return (
+    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
     </svg>
   );
 }

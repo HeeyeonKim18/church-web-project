@@ -32,18 +32,20 @@ export default function OfferingPage() {
         descDe="Informationen zur Spende per Banküberweisung, PayPal oder Wise."
       />
       {/* Hero */}
-      <section className="bg-gradient-to-br from-amber-600 to-amber-700 px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-amber-200 sm:text-sm">
+      <section className="relative overflow-hidden bg-indigo-600 px-4 py-16 sm:py-24">
+        <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-indigo-500/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-12 -left-12 h-52 w-52 rounded-full bg-purple-500/30 blur-3xl" />
+        <div className="relative mx-auto max-w-2xl text-center">
+          <span className="mb-4 inline-block rounded-full bg-white/15 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-white">
             {o("eyebrow")}
-          </p>
-          <h1 className="text-3xl font-bold text-white sm:text-4xl">
+          </span>
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {o("title")}
           </h1>
-          <p className="mx-auto mt-4 max-w-sm text-center text-base leading-relaxed text-amber-100">
+          <p className="mt-4 px-4 text-base leading-relaxed text-indigo-100 break-keep sm:text-lg">
             {o("subtitle")}
           </p>
-          <blockquote className="mx-auto mt-8 max-w-lg rounded-2xl bg-white/10 px-6 py-5 text-center text-sm leading-relaxed italic text-amber-50 ring-1 ring-white/20 sm:px-10 sm:py-6 sm:text-base">
+          <blockquote className="mx-auto mt-8 max-w-lg rounded-2xl bg-white/10 px-6 py-5 text-center text-sm leading-relaxed italic text-white/90 ring-1 ring-white/20 sm:px-10 sm:py-6 sm:text-base">
             {o("verse")}
           </blockquote>
         </div>
@@ -178,7 +180,7 @@ export default function OfferingPage() {
         </section>
 
         {/* ── Tax note ── */}
-        <div className="rounded-xl bg-amber-50 px-5 py-4 text-sm leading-relaxed text-amber-800 ring-1 ring-amber-200 sm:px-6 sm:py-5">
+        <div className="rounded-xl bg-indigo-50 px-5 py-4 text-sm leading-relaxed text-indigo-900 ring-1 ring-indigo-100 sm:px-6 sm:py-5">
           <span className="mr-1.5 font-bold">💡</span>
           {o("taxNote")}
         </div>
@@ -193,7 +195,7 @@ function SectionHeader({ title, subtitle, icon }) {
   return (
     <div className="flex items-start gap-3 text-left">
       {icon && (
-        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
           <span className="h-5 w-5">{icon}</span>
         </div>
       )}
@@ -236,7 +238,7 @@ function AccountRow({ label, value, copyable, note }) {
           className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
             copied
               ? "bg-green-100 text-green-700"
-              : "bg-gray-100 text-gray-600 hover:bg-amber-100 hover:text-amber-700"
+              : "bg-gray-100 text-gray-600 hover:bg-indigo-50 hover:text-indigo-700"
           }`}
         >
           {copied ? `✓ ${t("offering.copiedLabel")}` : t("offering.copyLabel")}

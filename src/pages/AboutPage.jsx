@@ -55,7 +55,7 @@ export default function AboutPage() {
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {a("title")}
           </h1>
-          <p className="mx-auto mt-4 max-w-lg px-6 text-center text-sm leading-relaxed text-white/90 sm:text-base">
+          <p className="mt-4 px-4 text-center text-sm leading-relaxed text-white/90 sm:text-base break-keep">
             {subtitle}
           </p>
         </div>
@@ -142,7 +142,7 @@ export default function AboutPage() {
             <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
               {visionTitle}
             </h2>
-            <p className="mx-auto mt-4 max-w-md px-6 text-center text-base leading-relaxed text-indigo-100 sm:px-0">
+            <p className="mt-4 px-4 text-center text-base leading-relaxed text-indigo-100 break-keep">
               {visionBody}
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function AboutPage() {
             eyebrow={a("pastorEyebrow")}
             title={a("pastorTitle")}
           />
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-3 sm:items-stretch">
             {t("about.staff").map((member, i) => (
               <StaffCard key={i} member={member} index={i} />
             ))}
@@ -223,7 +223,7 @@ const STAFF_COLORS = [
 function StaffCard({ member, index }) {
   const c = STAFF_COLORS[index] ?? STAFF_COLORS[0];
   return (
-    <div className="flex flex-col items-center rounded-2xl bg-white px-6 py-8 shadow-xs ring-1 ring-gray-100 text-center">
+    <div className="flex h-full flex-col items-center rounded-2xl bg-white px-6 py-8 shadow-xs ring-1 ring-gray-100 text-center">
       <div
         className={`flex h-20 w-20 items-center justify-center rounded-full ${c.bg} ring-2 ${c.ring}`}
       >
@@ -235,9 +235,7 @@ function StaffCard({ member, index }) {
         {member.role}
       </span>
       <h3 className="mt-2 text-lg font-bold text-gray-900">{member.name}</h3>
-      {member.nameEn ? (
-        <p className="mt-0.5 text-xs text-gray-400">{member.nameEn}</p>
-      ) : null}
+      <p className="mt-0.5 text-xs text-gray-400">{member.nameEn || ' '}</p>
     </div>
   );
 }

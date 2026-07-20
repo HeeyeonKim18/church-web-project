@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage'
+import { ref, uploadBytes, uploadBytesResumable, getDownloadURL } from 'firebase/storage'
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
 import { db, storage } from '../firebaseConfig'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -94,11 +94,13 @@ export default function AdminUpload() {
   const [multiProgress, setMultiProgress] = useState({ done: 0, total: 0 })
   const [noticeContent, setNoticeContent] = useState('')
   const [isPinned, setIsPinned] = useState(false)
+  const [noticeAttachFiles, setNoticeAttachFiles] = useState([])
   const [progress, setProgress] = useState(0)
   const [status, setStatus] = useState('idle')
   const [errorMsg, setErrorMsg] = useState('')
 
   const fileInputRef = useRef(null)
+  const attachFileInputRef = useRef(null)
   const dropRef = useRef(null)
 
   // helpers
@@ -119,10 +121,12 @@ export default function AdminUpload() {
     setMultiProgress({ done: 0, total: 0 })
     setNoticeContent('')
     setIsPinned(false)
+    setNoticeAttachFiles([])
     setProgress(0)
     setStatus('idle')
     setErrorMsg('')
     if (fileInputRef.current) fileInputRef.current.value = ''
+    if (attachFileInputRef.current) attachFileInputRef.current.value = ''
   }
 
   const processFile = async (f) => {
@@ -185,10 +189,26 @@ export default function AdminUpload() {
     setMultiProgress({ done: 0, total: 0 })
     setNoticeContent('')
     setIsPinned(false)
+    setNoticeAttachFiles([])
     setProgress(0)
     setStatus('idle')
     setErrorMsg('')
     if (fileInputRef.current) fileInputRef.current.value = ''
+    if (attachFileInputRef.current) attachFileInputRef.current.value = ''
+  }
+
+  const handleAttachFiles = (rawFiles) => {
+    const MAX = 10 * 1024 * 1024
+    const valid = []
+    for (const f of rawFiles) {
+      if (f.size > MAX) {
+        alert(`"${f.name}" 파일이 10MB를 초과합니다.`)
+      } else {
+        valid.push(f)
+      }
+    }
+    setNoticeAttachFiles((prev) => [...prev, ...valid])
+    if (attachFileInputRef.current) attachFileInputRef.current.value = ''
   }
 
   const handleSubmit = async (e) => {
@@ -205,8 +225,19 @@ export default function AdminUpload() {
 
     try {
       if (TEXT_COLLECTIONS.has(activeSection)) {
+        const uploadedAttachments = []
+        for (let i = 0; i < noticeAttachFiles.length; i++) {
+          const f = noticeAttachFiles[i]
+          const safeName = f.name.replace(/\s+/g, '_')
+          const storageRef = ref(storage, `notices/${Date.now()}_${safeName}`)
+          const result = await uploadBytes(storageRef, f)
+          const fileUrl = await getDownloadURL(result.ref)
+          uploadedAttachments.push({ fileName: f.name, fileUrl })
+          setProgress(Math.round(((i + 1) / noticeAttachFiles.length) * 100))
+        }
         await addDoc(collection(db, activeSection), {
           title: title.trim(), content: noticeContent.trim(), category, isPinned,
+          ...(uploadedAttachments.length > 0 && { attachments: uploadedAttachments }),
           timestamp: serverTimestamp(),
         })
       } else if (isMulti) {
@@ -467,6 +498,55 @@ export default function AdminUpload() {
                             className="w-full resize-y rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                           />
                         </div>
+                        {/* Attachments */}
+                        <div>
+                          <div className="mb-2 flex items-center justify-between">
+                            <p className="text-sm font-medium text-gray-700">
+                              첨부파일 <span className="font-normal text-gray-400">(선택)</span>
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => attachFileInputRef.current?.click()}
+                              className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-600"
+                            >
+                              <PaperclipAdminIcon />
+                              파일 추가
+                            </button>
+                            <input
+                              ref={attachFileInputRef}
+                              type="file"
+                              multiple
+                              accept=".pdf,.doc,.docx,.xls,.xlsx,.hwp,.png,.jpg,.jpeg"
+                              className="sr-only"
+                              onChange={(e) => handleAttachFiles(Array.from(e.target.files))}
+                            />
+                          </div>
+                          {noticeAttachFiles.length > 0 ? (
+                            <ul className="space-y-2">
+                              {noticeAttachFiles.map((f, i) => (
+                                <li key={i} className="flex items-center gap-3 rounded-xl bg-gray-50 px-4 py-3 ring-1 ring-gray-100">
+                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
+                                    <PaperclipAdminIcon />
+                                  </div>
+                                  <span className="min-w-0 flex-1 truncate text-sm text-gray-700">{f.name}</span>
+                                  <span className="shrink-0 text-xs text-gray-400">{formatBytes(f.size)}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setNoticeAttachFiles((prev) => prev.filter((_, idx) => idx !== i))}
+                                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-gray-300 transition hover:bg-red-50 hover:text-red-400"
+                                  >
+                                    <XSmallIcon />
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <div className="rounded-xl border-2 border-dashed border-gray-200 px-4 py-3 text-center">
+                              <p className="text-xs text-gray-400">PDF, Word, Excel, HWP, 이미지 · 파일당 최대 10MB</p>
+                            </div>
+                          )}
+                        </div>
+
                         <label className="flex cursor-pointer items-center gap-2.5">
                           <input
                             type="checkbox"
@@ -724,4 +804,10 @@ function InfoIcon() {
 }
 function UsersIcon() {
   return <svg className="h-full w-full" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
+}
+function PaperclipAdminIcon() {
+  return <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13" /></svg>
+}
+function XSmallIcon() {
+  return <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
 }

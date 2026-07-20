@@ -50,6 +50,22 @@ export default function NoticesPage() {
       ? notices
       : notices.filter((item) => item.category === filter);
 
+  const handleDownload = async (url, fileName) => {
+    try {
+      const res = await fetch(url)
+      const blob = await res.blob()
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(blob)
+      a.download = fileName
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(a.href)
+    } catch {
+      window.open(url, '_blank', 'noopener,noreferrer')
+    }
+  }
+
   const formatDate = (ts) => {
     if (!ts) return "";
     const d = ts.toDate ? ts.toDate() : new Date(ts);
@@ -80,7 +96,7 @@ export default function NoticesPage() {
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {n("title")}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-indigo-100 sm:text-lg">
+          <p className="mt-4 px-4 text-base leading-relaxed text-indigo-100 break-keep sm:text-lg">
             {n("subtitle")}
           </p>
         </div>
@@ -220,6 +236,31 @@ export default function NoticesPage() {
               <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-gray-600">
                 {selected.content}
               </p>
+              {selected.attachments?.length > 0 && (
+                <div className="mt-6 border-t border-gray-100 pt-5">
+                  <h4 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    첨부파일
+                  </h4>
+                  <div className="space-y-2">
+                    {selected.attachments.map((att, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => handleDownload(att.fileUrl, att.fileName)}
+                        className="group flex w-full items-center gap-3 rounded-xl bg-gray-50 px-4 py-3 text-left ring-1 ring-gray-100 transition hover:bg-indigo-50 hover:ring-indigo-200"
+                      >
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
+                          <PaperclipIcon />
+                        </div>
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                          {att.fileName}
+                        </span>
+                        <DownloadIcon />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
             {/* Modal footer */}
             <div className="border-t border-gray-100 px-6 py-4">
@@ -292,6 +333,20 @@ function XIcon() {
         strokeLinejoin="round"
         d="M6 18L18 6M6 6l12 12"
       />
+    </svg>
+  );
+}
+function PaperclipIcon() {
+  return (
+    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13" />
+    </svg>
+  );
+}
+function DownloadIcon() {
+  return (
+    <svg className="h-4 w-4 shrink-0 text-gray-400 transition group-hover:text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
     </svg>
   );
 }

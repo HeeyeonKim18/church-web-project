@@ -61,7 +61,6 @@ export default function HomePage() {
     },
   ].filter((s) => s.url);
 
-  const year = new Date().getFullYear();
 
   return (
     <main>
@@ -240,24 +239,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Footer ── */}
-      <footer className="border-t border-gray-100 bg-white px-4 py-8 text-center">
-        <p className="text-xs text-gray-400">
-          {h("footer").replace("{year}", year)}
-        </p>
-        <div className="mt-3 flex items-center justify-center gap-3 text-xs text-gray-400">
-          <Link to="/offering" className="transition hover:text-amber-600">
-            {t("nav.offering")}
-          </Link>
-          <span>·</span>
-          <Link
-            to="/admin"
-            className="text-gray-300 transition hover:text-gray-400"
-          >
-            {t("nav.admin")}
-          </Link>
-        </div>
-      </footer>
     </main>
   );
 }

@@ -187,7 +187,7 @@ export default function PhotoGallery() {
     }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <main>
       <SEO
         lang={lang}
         titleKo="갤러리 | 라이프치히 한인교회"
@@ -195,12 +195,25 @@ export default function PhotoGallery() {
         descKo="라이프치히 한인교회의 소중한 순간들을 사진으로 만나보세요."
         descDe="Fotos und Erinnerungen aus dem Leben der Koreanischen Gnadengemeinde."
       />
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900">
-          {g("title")}
-        </h2>
-        <p className="mt-1 text-sm text-gray-500">{g("subtitle")}</p>
-      </div>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-indigo-600 px-4 py-16 sm:py-24">
+        <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-indigo-500/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-12 -left-12 h-52 w-52 rounded-full bg-purple-500/30 blur-3xl" />
+        <div className="relative mx-auto max-w-2xl text-center">
+          <span className="mb-4 inline-block rounded-full bg-white/15 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-white">
+            {g("eyebrow")}
+          </span>
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            {g("title")}
+          </h1>
+          <p className="mt-4 px-4 text-base leading-relaxed text-indigo-100 break-keep sm:text-lg">
+            {g("subtitle")}
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
 
       {status === "loading" && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -265,9 +278,11 @@ export default function PhotoGallery() {
               );
             })}
           </div>
-          <p className="mt-6 text-center text-xs text-gray-400">
-            {t("gallery.photoCount")(totalPhotos)}
-          </p>
+          <div className="pt-10 pb-20 text-center sm:pt-12 sm:pb-28">
+            <p className="text-xs font-medium text-gray-400">
+              {t("gallery.photoCount")(totalPhotos)}
+            </p>
+          </div>
         </>
       )}
 
@@ -282,6 +297,7 @@ export default function PhotoGallery() {
         />
       )}
     </div>
+    </main>
   );
 }
 

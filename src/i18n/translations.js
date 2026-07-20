@@ -398,6 +398,7 @@ export const translations = {
       noticeCta: "공지사항 더보기",
     },
     bulletins: {
+      eyebrow: "주보 & 소식",
       title: "주보",
       subtitle: "최신 교회 소식과 공지사항입니다.",
       all: "전체",
@@ -406,6 +407,7 @@ export const translations = {
       emptyNote: "곧 새 소식이 올라올 예정입니다.",
     },
     gallery: {
+      eyebrow: "사진 갤러리",
       title: "갤러리",
       subtitle: "교회 행사와 모임의 소중한 순간들입니다.",
       all: "전체",
@@ -933,6 +935,7 @@ export const translations = {
       noticeCta: "Alle Ankündigungen",
     },
     bulletins: {
+      eyebrow: "Gemeindeblatt & Aktuelles",
       title: "Gemeindeblatt",
       subtitle: "Aktuelle Nachrichten und Ankündigungen der Gemeinde.",
       all: "Alle",
@@ -942,6 +945,7 @@ export const translations = {
       emptyNote: "Schauen Sie bald wieder vorbei.",
     },
     gallery: {
+      eyebrow: "Fotogalerie",
       title: "Fotogalerie",
       subtitle: "Momente aus Gemeindeveranstaltungen und Zusammenkünften.",
       all: "Alle",

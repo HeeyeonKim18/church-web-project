@@ -184,7 +184,7 @@ export default function BulletinList() {
       : bulletins.filter((item) => item.category === activeCategory);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <main>
       <SEO
         lang={lang}
         titleKo="주보 | 교회"
@@ -193,13 +193,24 @@ export default function BulletinList() {
         descDe="Aktuelle Gemeindeblätter der Koreanischen Gnadengemeinde — wöchentlich aktualisiert."
       />
 
-      {/* Header */}
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900">
-          {b("title")}
-        </h2>
-        <p className="mt-1 text-sm text-gray-500">{b("subtitle")}</p>
-      </div>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-indigo-600 px-4 py-16 sm:py-24">
+        <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-indigo-500/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-12 -left-12 h-52 w-52 rounded-full bg-purple-500/30 blur-3xl" />
+        <div className="relative mx-auto max-w-2xl text-center">
+          <span className="mb-4 inline-block rounded-full bg-white/15 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-white">
+            {b("eyebrow")}
+          </span>
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            {b("title")}
+          </h1>
+          <p className="mt-4 px-4 text-base leading-relaxed text-indigo-100 break-keep sm:text-lg">
+            {b("subtitle")}
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
 
       {/* Category filter pills */}
       {status === "success" && uniqueCategories.length > 0 && (
@@ -261,6 +272,7 @@ export default function BulletinList() {
         </div>
       )}
     </div>
+    </main>
   );
 }
 

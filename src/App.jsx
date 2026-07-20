@@ -18,38 +18,46 @@ import BulletinList from './components/BulletinList'
 import PhotoGallery from './components/PhotoGallery'
 import AdminUpload from './components/AdminUpload'
 import SocialButtons from './components/SocialButtons'
+import Footer from './components/Footer'
+import ImpressumPage from './pages/ImpressumPage'
+import DatenschutzPage from './pages/DatenschutzPage'
 
 export default function App() {
   return (
     <ChurchInfoProvider>
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen bg-gray-50">
+      <div className="flex min-h-screen flex-col bg-gray-50">
         <Navbar />
         <SocialButtons />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/notices" element={<NoticesPage />} />
-          <Route path="/youth" element={<YouthPage />} />
-          <Route path="/youth/worship" element={<YouthWorshipPage />} />
-          <Route path="/youth/events" element={<YouthEventsPage />} />
-          <Route path="/youth/gallery" element={<YouthGalleryPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/worship" element={<WorshipPage />} />
-          <Route path="/bulletins" element={<BulletinList />} />
-          <Route path="/gallery" element={<PhotoGallery />} />
-          <Route path="/offering" element={<OfferingPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/seed" element={<SeedPage />} />
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute>
-                <AdminUpload />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/notices" element={<NoticesPage />} />
+            <Route path="/youth" element={<YouthPage />} />
+            <Route path="/youth/worship" element={<YouthWorshipPage />} />
+            <Route path="/youth/events" element={<YouthEventsPage />} />
+            <Route path="/youth/gallery" element={<YouthGalleryPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/worship" element={<WorshipPage />} />
+            <Route path="/bulletins" element={<BulletinList />} />
+            <Route path="/gallery" element={<PhotoGallery />} />
+            <Route path="/offering" element={<OfferingPage />} />
+            <Route path="/impressum" element={<ImpressumPage />} />
+            <Route path="/datenschutz" element={<DatenschutzPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/seed" element={<SeedPage />} />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminUpload />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </main>
+        <Footer />
       </div>
     </BrowserRouter>
     </ChurchInfoProvider>

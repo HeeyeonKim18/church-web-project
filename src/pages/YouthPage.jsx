@@ -41,7 +41,7 @@ export default function YouthPage() {
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {y('title')}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-violet-100 sm:text-lg">{y('subtitle')}</p>
+          <p className="mt-4 px-4 text-base leading-relaxed text-violet-100 break-keep sm:text-lg">{y('subtitle')}</p>
         </div>
       </section>
 
@@ -133,7 +133,7 @@ export default function YouthPage() {
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
               {y('dormTitle')}
             </h2>
-            <p className="mt-3 max-w-2xl mx-auto text-sm leading-relaxed text-gray-500">{y('dormSubtitle')}</p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-500 break-keep">{y('dormSubtitle')}</p>
           </div>
 
           <div className="mt-10 overflow-hidden rounded-2xl bg-white ring-1 ring-gray-200 shadow-sm">
