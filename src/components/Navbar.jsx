@@ -35,8 +35,12 @@ export default function Navbar() {
     { to: '/notices', label: t('nav.notices') },
   ]
 
+  const ko = lang === 'ko'
+
   const linkClass = ({ isActive }) =>
-    `text-xs font-medium transition-colors ${isActive ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900'}`
+    `whitespace-nowrap rounded-md py-1 font-medium transition-colors ${
+      ko ? 'px-2.5 text-xs' : 'px-1.5 text-[11px]'
+    } ${isActive ? 'bg-indigo-50 text-indigo-600' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'}`
 
   const mobileLinkClass = ({ isActive }) =>
     `block rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
@@ -55,42 +59,39 @@ export default function Navbar() {
               <CrossIcon />
             </div>
           )}
-          <span className="max-w-[175px] text-xs font-bold leading-tight text-gray-900">{t('nav.churchName')}</span>
+          <span className="line-clamp-2 max-w-[130px] text-xs font-bold leading-tight text-gray-900 xl:max-w-[170px]">{t('nav.churchName')}</span>
         </NavLink>
 
-        {/* Guaranteed minimum gap between logo and nav */}
-        <div className="min-w-6 flex-1" />
-
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-1.5 xl:flex">
+        {/* Desktop nav — flex-1 fills remaining space and right-aligns items */}
+        <nav className={`hidden flex-1 items-center justify-end xl:flex ${ko ? 'gap-2' : 'gap-0.5'}`}>
           {NAV_LINKS.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>
               {l.label}
             </NavLink>
           ))}
 
-          {/* Language switcher — separated from nav links by a fixed margin + divider */}
-          <div className="ml-2 flex shrink-0 items-center gap-2 border-l border-gray-200 pl-3">
-          <div className="flex items-center rounded-lg border border-gray-200 p-0.5">
-            {LANGS.map((l) => (
-              <button
-                key={l.code}
-                onClick={() => changeLang(l.code)}
-                className={`rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
-                  lang === l.code ? 'bg-indigo-600 text-white' : 'text-gray-500 hover:text-gray-800'
-                }`}
-              >
-                {l.label}
-              </button>
-            ))}
-          </div>
+          {/* Language switcher */}
+          <div className="ml-2 flex shrink-0 items-center border-l border-gray-200 pl-3">
+            <div className="flex items-center rounded-lg border border-gray-200 p-0.5">
+              {LANGS.map((l) => (
+                <button
+                  key={l.code}
+                  onClick={() => changeLang(l.code)}
+                  className={`rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
+                    lang === l.code ? 'bg-indigo-600 text-white' : 'text-gray-500 hover:text-gray-800'
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
           </div>
         </nav>
 
-        {/* Mobile/tablet hamburger */}
+        {/* Mobile/tablet hamburger — ml-auto pushes it right when desktop nav is hidden */}
         <button
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-600 transition hover:bg-gray-100 xl:hidden"
+          className="ml-auto flex h-9 w-9 items-center justify-center rounded-lg text-gray-600 transition hover:bg-gray-100 xl:hidden"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
         >

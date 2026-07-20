@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { doc, getDoc } from 'firebase/firestore'
+import { doc, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebaseConfig'
 
 const SiteSettingsContext = createContext({ settings: {}, setSettings: () => {}, loading: true })
@@ -9,10 +9,18 @@ export function SiteSettingsProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    getDoc(doc(db, 'siteSettings', 'main'))
-      .then((snap) => { if (snap.exists()) setSettings(snap.data()) })
-      .catch(() => {})
-      .finally(() => setLoading(false))
+    const unsub = onSnapshot(
+      doc(db, 'siteSettings', 'main'),
+      (snap) => {
+        if (snap.exists()) setSettings(snap.data())
+        setLoading(false)
+      },
+      (err) => {
+        console.error('[SiteSettings] Firestore read failed:', err.code, err.message)
+        setLoading(false)
+      }
+    )
+    return unsub
   }, [])
 
   return (

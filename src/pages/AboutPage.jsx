@@ -55,7 +55,7 @@ export default function AboutPage() {
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {a("title")}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-indigo-100 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-lg px-6 text-center text-sm leading-relaxed text-white/90 sm:text-base">
             {subtitle}
           </p>
         </div>
@@ -142,7 +142,7 @@ export default function AboutPage() {
             <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
               {visionTitle}
             </h2>
-            <p className="mx-auto mt-4 max-w-md break-keep text-center text-base leading-relaxed text-indigo-100">
+            <p className="mx-auto mt-4 max-w-md px-6 text-center text-base leading-relaxed text-indigo-100 sm:px-0">
               {visionBody}
             </p>
           </div>

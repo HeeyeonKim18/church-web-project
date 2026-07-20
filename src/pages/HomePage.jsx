@@ -5,12 +5,6 @@ import { useSiteSettings } from "../contexts/SiteSettingsContext";
 import { useChurchInfo } from "../contexts/ChurchInfoContext";
 import SEO from "../components/SEO";
 
-const SERVICE_ICONS = [<SunIcon />, <BookIcon />, <HandsIcon />];
-const SERVICE_STYLES = [
-  { card: "bg-amber-50 ring-amber-100", icon: "text-amber-500" },
-  { card: "bg-indigo-50 ring-indigo-100", icon: "text-indigo-500" },
-  { card: "bg-green-50 ring-green-100", icon: "text-green-500" },
-];
 const VALUE_ICONS = [<HeartIcon />, <UsersIcon />, <GlobeIcon />];
 const VALUE_STYLES = [
   "bg-rose-50 text-rose-500",
@@ -32,17 +26,6 @@ export default function HomePage() {
   const address = info.address || "Eisenbahnstraße 17, 04315 Leipzig";
   const phone = info.phone || "+49 30 12345678";
   const email = info.email || "hallo@gnadengemeinde.de";
-
-  const services = info.services?.length
-    ? info.services.map((svc) => ({
-        day: ko ? svc.day_ko : svc.day_de,
-        sessions: (svc.sessions ?? []).map((s) => ({
-          name: ko ? s.name_ko : s.name_de,
-          time: s.time,
-          location: ko ? s.location_ko : s.location_de,
-        })),
-      }))
-    : h("services");
 
   const values = info.values?.length
     ? info.values.map((v) => ({
@@ -151,12 +134,14 @@ export default function HomePage() {
             />
           </svg>
         </div>
+        {/* 1px white seal: prevents indigo background bleeding through at the section boundary on HiDPI screens */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-white" />
       </section>
 
       <NoticesPreview />
 
       {/* ── About ── */}
-      <section className="px-4 py-16 sm:py-20">
+      <section className="px-4 py-10 sm:py-14">
         <div className="mx-auto max-w-4xl">
           <SectionHeader eyebrow={h("aboutEyebrow")} title={h("aboutTitle")} />
           {intro && (
@@ -164,7 +149,7 @@ export default function HomePage() {
               {intro}
             </p>
           )}
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-6 grid gap-6 sm:grid-cols-3">
             {values.map((card, i) => (
               <div
                 key={i}
@@ -186,7 +171,7 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <div className="mt-8 text-center">
+          <div className="mt-6 text-center">
             <Link
               to="/about"
               className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-5 py-2.5 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-100"
@@ -198,80 +183,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Worship Times ── */}
-      <section className="bg-gray-50 px-4 py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl">
-          <SectionHeader
-            eyebrow={h("worshipEyebrow")}
-            title={h("worshipTitle")}
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {services.map((svc, i) => (
-              <div
-                key={i}
-                className={`rounded-2xl p-6 ring-1 ${SERVICE_STYLES[i].card}`}
-              >
-                <div className={`mb-3 ${SERVICE_STYLES[i].icon}`}>
-                  {SERVICE_ICONS[i]}
-                </div>
-                <h3 className="text-base font-bold text-gray-900">{svc.day}</h3>
-                <ul className="mt-3 space-y-2">
-                  {svc.sessions.map((s) => (
-                    <li
-                      key={s.name}
-                      className="flex items-start justify-between gap-2"
-                    >
-                      <div>
-                        <p className="text-sm text-gray-600">{s.name}</p>
-                        {s.location && (
-                          <p className="mt-0.5 flex items-center gap-1 text-xs text-gray-400">
-                            <PinIcon /> {s.location}
-                          </p>
-                        )}
-                      </div>
-                      <span className="shrink-0 tabular-nums text-sm font-bold text-gray-900">
-                        {s.time}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white px-5 py-4">
-            <div className="flex items-center gap-3">
-              <LocationIcon />
-              <p className="text-sm text-gray-600">
-                <span className="font-semibold text-gray-900">{address}</span> —{" "}
-                {h("addressNote")}
-              </p>
-            </div>
-            <a
-              href="https://www.google.com/maps/dir/?api=1&destination=Eisenbahnstra%C3%9Fe+17,+04315+Leipzig,+Germany"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
-            >
-              {lang === "ko" ? "길 찾기" : "Route planen"}
-            </a>
-          </div>
-          <div className="mt-6 text-center">
-            <Link
-              to="/worship"
-              className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-5 py-2.5 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-100"
-            >
-              {h("worshipCta")}
-              <ArrowRightIcon />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* ── Map ── */}
-      <section className="px-4 py-16 sm:py-20">
+      <section className="px-4 py-10 sm:py-14">
         <div className="mx-auto max-w-4xl">
           <SectionHeader eyebrow={h("mapEyebrow")} title={h("mapTitle")} />
-          <div className="mt-10 isolate overflow-hidden rounded-2xl shadow-sm ring-1 ring-gray-200">
+          <div className="mt-6 isolate overflow-hidden rounded-2xl shadow-sm ring-1 ring-gray-200">
             <iframe
               title="Church Location"
               src="https://maps.google.com/maps?q=Eisenbahnstra%C3%9Fe+17,+04315+Leipzig,+Germany&output=embed"
@@ -359,57 +275,6 @@ function SectionHeader({ eyebrow, title }) {
   );
 }
 
-function SunIcon() {
-  return (
-    <svg
-      className="h-7 w-7"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={1.5}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"
-      />
-    </svg>
-  );
-}
-function BookIcon() {
-  return (
-    <svg
-      className="h-7 w-7"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={1.5}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-      />
-    </svg>
-  );
-}
-function HandsIcon() {
-  return (
-    <svg
-      className="h-7 w-7"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={1.5}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M7.5 15h2.25m8.024-9.75c.011.05.028.1.052.148.591 1.2.924 2.55.924 3.977a8.96 8.96 0 01-.999 4.125m.023-8.25c-.076-.365.183-.75.575-.75h.908c.889 0 1.713.518 1.972 1.368.339 1.11.521 2.287.521 3.507 0 1.553-.295 3.036-.831 4.398-.306.774-1.086 1.227-1.918 1.227h-1.016a4.5 4.5 0 01-1.423-.23l-.294-.097a4.5 4.5 0 00-1.423-.23H6.504c-.618 0-1.217-.247-1.605-.729A11.95 11.95 0 013 12c0-1.553.295-3.036.831-4.398C4.137 6.77 4.917 6.317 5.75 6.317H6.75c.35 0 .686.07.998.2l.442.177A4.5 4.5 0 009.614 6.75h.386"
-      />
-    </svg>
-  );
-}
 function HeartIcon() {
   return (
     <svg
@@ -457,72 +322,6 @@ function GlobeIcon() {
         strokeLinecap="round"
         strokeLinejoin="round"
         d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253M3 12a8.959 8.959 0 01.284-2.253m0 0A11.952 11.952 0 0012 12.75c2.998 0 5.74-1.1 7.843-2.918"
-      />
-    </svg>
-  );
-}
-function PinIcon() {
-  return (
-    <svg
-      className="h-3 w-3 shrink-0"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-      />
-    </svg>
-  );
-}
-function LocationIcon() {
-  return (
-    <svg
-      className="h-5 w-5 shrink-0 text-indigo-500"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-      />
-    </svg>
-  );
-}
-function MapPinIcon() {
-  return (
-    <svg
-      className="h-6 w-6 text-indigo-500"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={1.5}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
       />
     </svg>
   );
