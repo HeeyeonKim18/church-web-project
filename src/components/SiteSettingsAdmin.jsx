@@ -121,7 +121,7 @@ function SlotUploader({ slot, currentURL, onSaved, t }) {
         onKeyDown={(e) => e.key === 'Enter' && inputRef.current?.click()}
       >
         {displayURL ? (
-          <img src={displayURL} alt="" className="h-full w-full object-cover" />
+          <img src={displayURL} alt={slot.label ?? '미리보기'} className="h-full w-full object-cover" />
         ) : (
           slot.placeholder
         )}

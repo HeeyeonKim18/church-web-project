@@ -532,6 +532,7 @@ export default function AdminUpload() {
                                   <span className="shrink-0 text-xs text-gray-400">{formatBytes(f.size)}</span>
                                   <button
                                     type="button"
+                                    aria-label={`${f.name} 파일 삭제`}
                                     onClick={() => setNoticeAttachFiles((prev) => prev.filter((_, idx) => idx !== i))}
                                     className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-gray-300 transition hover:bg-red-50 hover:text-red-400"
                                   >
@@ -595,11 +596,12 @@ export default function AdminUpload() {
                                 {multiFiles.map((mf) => (
                                   <div key={mf.id} className="group relative aspect-square overflow-hidden rounded-lg bg-gray-100 ring-1 ring-gray-200">
                                     {mf.preview
-                                      ? <img src={mf.preview} alt="" className="h-full w-full object-cover" />
+                                      ? <img src={mf.preview} alt="업로드 미리보기" className="h-full w-full object-cover" />
                                       : <div className="flex h-full items-center justify-center text-gray-400"><FileIcon /></div>
                                     }
                                     <button
                                       type="button"
+                                      aria-label="사진 삭제"
                                       onClick={(ev) => { ev.stopPropagation(); setMultiFiles((f) => f.filter((x) => x.id !== mf.id)) }}
                                       className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition group-hover:opacity-100"
                                     >
@@ -610,6 +612,7 @@ export default function AdminUpload() {
                                 {/* Add more button */}
                                 <button
                                   type="button"
+                                  aria-label="사진 추가"
                                   onClick={(ev) => { ev.stopPropagation(); fileInputRef.current?.click() }}
                                   className="flex aspect-square items-center justify-center rounded-lg border-2 border-dashed border-gray-200 text-gray-400 hover:border-indigo-400 hover:text-indigo-500"
                                 >

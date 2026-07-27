@@ -53,7 +53,7 @@ export default function Navbar() {
         {/* Logo */}
         <NavLink to="/" className="flex shrink-0 items-center gap-2.5">
           {settings.logoURL ? (
-            <img src={settings.logoURL} alt="logo" className="h-8 w-8 rounded-lg object-cover" />
+            <img src={settings.logoURL} alt={t('nav.churchName') + ' 로고'} className="h-8 w-8 rounded-lg object-cover" />
           ) : (
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600">
               <CrossIcon />

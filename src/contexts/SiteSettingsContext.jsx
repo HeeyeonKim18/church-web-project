@@ -23,6 +23,18 @@ export function SiteSettingsProvider({ children }) {
     return unsub
   }, [])
 
+  useEffect(() => {
+    if (!settings.logoURL) return
+    let link = document.querySelector("link[rel~='icon']")
+    if (!link) {
+      link = document.createElement('link')
+      link.rel = 'icon'
+      document.head.appendChild(link)
+    }
+    link.type = 'image/png'
+    link.href = settings.logoURL
+  }, [settings.logoURL])
+
   return (
     <SiteSettingsContext.Provider value={{ settings, setSettings, loading }}>
       {children}

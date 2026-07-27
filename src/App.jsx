@@ -21,6 +21,7 @@ import SocialButtons from './components/SocialButtons'
 import Footer from './components/Footer'
 import ImpressumPage from './pages/ImpressumPage'
 import DatenschutzPage from './pages/DatenschutzPage'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
@@ -55,6 +56,7 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />

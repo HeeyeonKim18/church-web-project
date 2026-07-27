@@ -20,24 +20,23 @@ export default function SEO({ lang, titleKo, titleDe, descKo, descDe }) {
     setMeta("name", "description", description);
     setMeta("name", "robots", "index, follow");
 
+    const siteName = lang === "ko"
+      ? "라이프치히 한인교회"
+      : "Koreanisch Evangelische Gemeinde Leipzig";
+    const logoAlt = lang === "ko"
+      ? "라이프치히 한인교회 로고"
+      : "Koreanisch Evangelische Gemeinde Leipzig Logo";
+
     setMeta("property", "og:type", "website");
-    setMeta(
-      "property",
-      "og:site_name",
-      "라이프치히 한인교회 | Koreanische Gemeinde Leipzig",
-    );
+    setMeta("property", "og:site_name", siteName);
     setMeta("property", "og:title", title);
     setMeta("property", "og:description", description);
     setMeta("property", "og:url", canonical);
     setMeta("property", "og:image", ogImage);
-    setMeta(
-      "property",
-      "og:image:alt",
-      "라이프치히 한인교회 | Koreanische Gemeinde Leipzig",
-    );
+    setMeta("property", "og:image:alt", logoAlt);
     setMeta("property", "og:locale", lang === "ko" ? "ko_KR" : "de_DE");
 
-    setMeta("name", "twitter:card", "summary");
+    setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", description);
     setMeta("name", "twitter:image", ogImage);

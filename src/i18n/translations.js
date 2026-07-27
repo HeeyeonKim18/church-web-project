@@ -350,6 +350,8 @@ export const translations = {
       referencePlaceholder: "헌금 (성함)",
       copyLabel: "복사",
       copiedLabel: "복사됨!",
+      tossBtn: "토스로 이체하기",
+      tossFallbackAlert: "Toss 앱을 실행할 수 없습니다.\n계좌번호가 클립보드에 복사되었습니다!",
       accountNote: "계좌번호를 복사하려면 복사 버튼을 눌러주세요.",
       onlineTitle: "온라인 결제",
       onlineSubtitle:
@@ -887,6 +889,8 @@ export const translations = {
       referencePlaceholder: "Spende Ihr Name",
       copyLabel: "Kopieren",
       copiedLabel: "Kopiert!",
+      tossBtn: "Mit Toss überweisen",
+      tossFallbackAlert: "Toss-App konnte nicht geöffnet werden.\nDie Kontonummer wurde in die Zwischenablage kopiert!",
       accountNote:
         "Klicken Sie auf Kopieren, um die Kontonummer in die Zwischenablage zu kopieren.",
       onlineTitle: "Online-Zahlung",

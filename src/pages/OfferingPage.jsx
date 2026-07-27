@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
+import { useToast } from "../contexts/ToastContext";
 import SEO from "../components/SEO";
 
 const ACCOUNT_DE = {
@@ -13,6 +14,7 @@ const ACCOUNT_KR = {
   holder: "정선인",
   bank: "우리은행",
   accountNumber: "414-327220-02-001",
+  accountNumberRaw: "41432722002001",
 };
 
 const PAYPAL_URL = "https://paypal.me/yourchurch";
@@ -118,6 +120,15 @@ export default function OfferingPage() {
                   note
                 />
               </div>
+              <div className="px-5 py-3 sm:px-6">
+                <TossButton
+                  bank={ACCOUNT_KR.bank}
+                  accountNumberRaw={ACCOUNT_KR.accountNumberRaw}
+                  accountNumberDisplay={ACCOUNT_KR.accountNumber}
+                  label={o("tossBtn")}
+                  fallbackAlert={o("tossFallbackAlert")}
+                />
+              </div>
             </div>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-gray-400">
@@ -213,12 +224,16 @@ function SectionHeader({ title, subtitle, icon }) {
 
 function AccountRow({ label, value, copyable, note }) {
   const { t } = useLanguage();
+  const toast = useToast();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(value).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      toast(t("offering.copiedLabel"));
+    }).catch(() => {
+      toast(value, 'info');
     });
   };
 
@@ -245,6 +260,55 @@ function AccountRow({ label, value, copyable, note }) {
         </button>
       )}
     </div>
+  );
+}
+
+function TossButton({ bank, accountNumberRaw, accountNumberDisplay, label, fallbackAlert }) {
+  const toast = useToast();
+  const [status, setStatus] = useState(null); // null | 'launching' | 'fallback'
+
+  const handleToss = async () => {
+    setStatus('launching');
+    const tossUrl = `supertoss://send?bank=${encodeURIComponent(bank)}&accountNo=${accountNumberRaw}`;
+
+    let fallbackTimer = setTimeout(async () => {
+      setStatus('fallback');
+      try {
+        await navigator.clipboard.writeText(accountNumberDisplay);
+      } catch {
+        // clipboard unavailable — toast still shows the message
+      }
+      toast(fallbackAlert, 'info', 5000);
+      setStatus(null);
+    }, 1500);
+
+    const clearOnHide = () => {
+      clearTimeout(fallbackTimer);
+      setStatus(null);
+      document.removeEventListener('visibilitychange', clearOnHide);
+    };
+    document.addEventListener('visibilitychange', clearOnHide);
+
+    window.location.href = tossUrl;
+  };
+
+  return (
+    <button
+      onClick={handleToss}
+      disabled={status === 'launching'}
+      className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600 active:scale-95 disabled:opacity-60"
+    >
+      <TossIcon />
+      {status === 'launching' ? '…' : label}
+    </button>
+  );
+}
+
+function TossIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor">
+      <path d="M12 2C8.5 2 6 4 6 7c0 2.5 1.5 4.5 3.5 5.5L8 22h8l-1.5-9.5C16.5 11.5 18 9.5 18 7c0-3-2.5-5-6-5zm0 2c2.5 0 4 1.5 4 3 0 2-1.5 3.5-4 4.5C9.5 10.5 8 9 8 7c0-1.5 1.5-3 4-3z" />
+    </svg>
   );
 }
 
