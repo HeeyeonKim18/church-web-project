@@ -205,7 +205,7 @@ export default function HomePage() {
                 { label: h("contactEmail"), value: email },
               ].map((item) => (
                 <div key={item.label} className="px-5 py-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-600">
                     {item.label}
                   </p>
                   <p className="mt-1 text-sm font-medium text-gray-800">
@@ -216,7 +216,7 @@ export default function HomePage() {
             </div>
             {snsList.length > 0 && (
               <div className="flex items-center gap-3 border-t border-gray-100 bg-white px-5 py-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-600">
                   SNS
                 </p>
                 <div className="flex items-center gap-2">
@@ -246,7 +246,7 @@ export default function HomePage() {
 function SectionHeader({ eyebrow, title }) {
   return (
     <div className="text-center">
-      <span className="text-xs font-semibold uppercase tracking-widest text-indigo-500">
+      <span className="text-xs font-semibold uppercase tracking-widest text-indigo-700">
         {eyebrow}
       </span>
       <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">

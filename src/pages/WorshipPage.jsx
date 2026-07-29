@@ -229,7 +229,7 @@ export default function WorshipPage() {
 function SectionHeader({ eyebrow, title }) {
   return (
     <div className="text-center">
-      <span className="text-xs font-semibold uppercase tracking-widest text-indigo-500">
+      <span className="text-xs font-semibold uppercase tracking-widest text-indigo-700">
         {eyebrow}
       </span>
       <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">

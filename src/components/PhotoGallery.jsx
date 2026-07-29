@@ -50,62 +50,63 @@ function Lightbox({ photos, index, onClose, onPrev, onNext, lang }) {
   }, [handleKey]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      {hasPrev && (
+    <div className="fixed inset-0 z-50 flex flex-col bg-black/90 backdrop-blur-sm">
+      {/* Top bar: counter + close */}
+      <div className="flex shrink-0 items-center justify-between px-4 py-3 sm:px-6">
+        <span className="text-xs font-medium text-white/50">
+          {index + 1} / {photos.length}
+        </span>
         <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onPrev();
-          }}
-          className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-white/25 sm:left-5"
-          aria-label="Previous"
+          onClick={onClose}
+          className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/25"
+          aria-label="Close"
         >
-          <ChevronIcon dir="left" />
+          <XIcon />
         </button>
-      )}
-
-      <div
-        className="relative max-h-[90dvh] max-w-4xl overflow-hidden rounded-2xl shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <img
-          src={photo.downloadURL}
-          alt={photo.title}
-          className="max-h-[80dvh] w-full object-contain"
-        />
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 py-4">
-          <p className="text-sm font-semibold text-white">
-            {photo.albumTitle || photo.title}
-          </p>
-          <p className="mt-0.5 text-xs text-white/60">
-            {index + 1} / {photos.length} · {formatDate(photo.timestamp, lang)}
-          </p>
-        </div>
       </div>
 
-      {hasNext && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onNext();
-          }}
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-white/25 sm:right-5"
-          aria-label="Next"
-        >
-          <ChevronIcon dir="right" />
-        </button>
-      )}
-
-      <button
+      {/* Image area: clicking backdrop closes */}
+      <div
+        className="relative min-h-0 flex-1 overflow-hidden"
         onClick={onClose}
-        className="absolute right-3 top-3 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/25 sm:right-5 sm:top-5"
-        aria-label="Close"
       >
-        <XIcon />
-      </button>
+        <div className="flex h-full items-center justify-center px-14">
+          <img
+            src={photo.downloadURL}
+            alt={photo.title}
+            className="max-h-full max-w-full object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+        {hasPrev && (
+          <button
+            onClick={(e) => { e.stopPropagation(); onPrev(); }}
+            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/25 sm:left-4"
+            aria-label="Previous"
+          >
+            <ChevronIcon dir="left" />
+          </button>
+        )}
+        {hasNext && (
+          <button
+            onClick={(e) => { e.stopPropagation(); onNext(); }}
+            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/25 sm:right-4"
+            aria-label="Next"
+          >
+            <ChevronIcon dir="right" />
+          </button>
+        )}
+      </div>
+
+      {/* Bottom bar: title + date */}
+      <div className="shrink-0 px-6 pb-8 pt-3 text-center">
+        <p className="truncate text-sm font-semibold text-white">
+          {photo.albumTitle || photo.title}
+        </p>
+        <p className="mt-0.5 text-xs text-white/50">
+          {formatDate(photo.timestamp, lang)}
+        </p>
+      </div>
     </div>
   );
 }

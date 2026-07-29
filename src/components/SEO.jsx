@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
-const SITE_URL = "https://gnadengemeinde.de"; // replace with real domain before going live
+const SITE_URL = "https://leipzig.archiveh.kr";
 
 export default function SEO({ lang, titleKo, titleDe, descKo, descDe }) {
   const { pathname } = useLocation();

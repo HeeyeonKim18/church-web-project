@@ -66,7 +66,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-indigo-500">
+              <span className="text-xs font-semibold uppercase tracking-widest text-indigo-700">
                 {a("storyEyebrow")}
               </span>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
@@ -167,7 +167,7 @@ export default function AboutPage() {
       {/* ── CTA ── */}
       <section className="px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-widest text-indigo-500">
+          <span className="text-xs font-semibold uppercase tracking-widest text-indigo-700">
             {a("ctaEyebrow")}
           </span>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
@@ -189,7 +189,7 @@ export default function AboutPage() {
 function SectionHeader({ eyebrow, title }) {
   return (
     <div className="text-center">
-      <span className="text-xs font-semibold uppercase tracking-widest text-indigo-500">
+      <span className="text-xs font-semibold uppercase tracking-widest text-indigo-700">
         {eyebrow}
       </span>
       <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
